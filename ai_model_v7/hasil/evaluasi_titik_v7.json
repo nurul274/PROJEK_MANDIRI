@@ -1,0 +1,19 @@
+{
+  "method": "RoadSens-only test events; merge events by time gap <=3s; single-link spatial clustering within 10m; reporting gate >=3 detections from >=2 sessions.",
+  "result": {
+    "0.33": {
+      "true_repeat_sites": [],
+      "predicted_repeat_sites": [],
+      "matched_sites": 0,
+      "site_recall": null,
+      "site_precision": null
+    },
+    "0.55": {
+      "true_repeat_sites": [],
+      "predicted_repeat_sites": [],
+      "matched_sites": 0,
+      "site_recall": null,
+      "site_precision": null
+    }
+  }
+}

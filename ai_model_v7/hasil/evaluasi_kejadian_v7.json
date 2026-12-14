@@ -1,0 +1,108 @@
+{
+  "model": "XGBoost",
+  "test_threshold_used": 0.33,
+  "metrics_at_threshold": {
+    "validasi": {
+      "threshold": 0.33,
+      "true_events": 23,
+      "predicted_events": 113,
+      "tp_events": 23,
+      "fp_events": 90,
+      "fn_events": 0,
+      "event_recall": 1.0,
+      "event_precision": 0.20353982300884957,
+      "event_f1": 0.3382352941176471,
+      "false_events_per_labeled_km": 3.516388499379182,
+      "labeled_gps_km": 25.594441574328176
+    },
+    "uji": {
+      "threshold": 0.33,
+      "true_events": 19,
+      "predicted_events": 79,
+      "tp_events": 17,
+      "fp_events": 62,
+      "fn_events": 2,
+      "event_recall": 0.8947368421052632,
+      "event_precision": 0.21518987341772153,
+      "event_f1": 0.3469387755102041,
+      "false_events_per_labeled_km": 2.7322731441043704,
+      "labeled_gps_km": 22.6917283631697
+    }
+  },
+  "validation_best_event_f1": {
+    "threshold": 0.55,
+    "true_events": 23,
+    "predicted_events": 84,
+    "tp_events": 21,
+    "fp_events": 63,
+    "fn_events": 2,
+    "event_recall": 0.9130434782608695,
+    "event_precision": 0.25,
+    "event_f1": 0.3925233644859813,
+    "false_events_per_labeled_km": 2.461471949565427
+  },
+  "validation_thresholds_meeting_recall_80_and_false_events_per_10km": [],
+  "method": "2s windows merged per session when <=3s apart; events matched within same session by temporal overlap plus 1s tolerance. Distance includes only adjacent labeled test windows with valid GPS; thus rate is not full-route deployment rate.",
+  "test_threshold_0_55_selected_by_validation_event_F1": {
+    "threshold": 0.55,
+    "true_events": 19,
+    "predicted_events": 59,
+    "tp": 19,
+    "fp": 40,
+    "fn": 0,
+    "recall": 1.0,
+    "precision": 0.3220338983050847,
+    "event_f1": 0.48717948717948717
+  },
+  "random_forest_event_comparison": {
+    "model": "RandomForest",
+    "fit": "v7 feature set and train split; grid-search best parameters; class-balanced",
+    "validation_best_event_f1": {
+      "threshold": 0.65,
+      "gt": 23,
+      "pred": 41,
+      "tp": 14,
+      "fp": 27,
+      "fn": 9,
+      "recall": 0.6086956521739131,
+      "precision": 0.34146341463414637,
+      "f1": 0.4375
+    },
+    "test_at_thresholds": {
+      "0.33": {
+        "threshold": 0.33,
+        "gt": 19,
+        "pred": 92,
+        "tp": 17,
+        "fp": 75,
+        "fn": 2,
+        "recall": 0.8947368421052632,
+        "precision": 0.18478260869565216,
+        "f1": 0.3063063063063063
+      },
+      "0.55": {
+        "threshold": 0.55,
+        "gt": 19,
+        "pred": 58,
+        "tp": 18,
+        "fp": 40,
+        "fn": 1,
+        "recall": 0.9473684210526315,
+        "precision": 0.3103448275862069,
+        "f1": 0.4675324675324675
+      },
+      "0.65": {
+        "threshold": 0.65,
+        "gt": 19,
+        "pred": 39,
+        "tp": 13,
+        "fp": 26,
+        "fn": 6,
+        "recall": 0.6842105263157895,
+        "precision": 0.3333333333333333,
+        "f1": 0.4482758620689655
+      }
+    },
+    "scope": "event matching by same session and time overlap with 1s tolerance; public data only"
+  }
+}

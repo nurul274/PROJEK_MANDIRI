@@ -1,0 +1,17 @@
+﻿FORMAT DATA LINTASAN LOKAL
+
+Gunakan satu CSV per perjalanan/sesi dan jangan menggabungkan rekaman berbeda ke satu sesi.
+Header yang cocok dengan fungsi prediksi notebook:
+t,ax,ay,az,gx,gy,gz,speed,lat,lon,label
+
+Satuan:
+- t: detik sejak awal sesi, meningkat monoton.
+- ax, ay, az: percepatan dalam g, termasuk gravitasi (notebook akan menghapus gravitasi dengan HPF).
+- gx, gy, gz: derajat/detik.
+- speed: km/jam.
+- lat, lon: koordinat GPS desimal; sinkronkan/interpolasikan ke waktu sensor.
+- label: mulus, lubang, bergelombang, atau polisi_tidur.
+
+Labelkan segmen berdasarkan survei/video/catatan lapangan yang punya waktu jelas. Lubang harus diverifikasi lokasinya; polisi tidur dicatat sebagai contoh bukan lubang, bukan sebagai kelas keluaran. Jangan memberi label seluruh perjalanan sebagai lubang hanya karena ada lubang di dekatnya. Simpan ID perjalanan, kendaraan, lokasi pemasangan sensor, orientasi sumbu, dan kondisi cuaca di catatan terpisah.
+
+Rekam juga lintasan tanpa lubang dan objek yang mudah tertukar (polisi tidur, sambungan jembatan, tambalan, jalan kasar). Ulangi beberapa lintasan pada kecepatan wajar. Pisahkan data latih/validasi/uji berdasarkan perjalanan atau rute, bukan berdasarkan potongan jendela acak. Template CSV sengaja hanya memiliki header; jangan isi data contoh buatan sebagai label ground truth.

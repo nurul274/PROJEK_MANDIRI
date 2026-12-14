@@ -1,0 +1,62 @@
+[
+  {
+    "sumber": "PVS",
+    "jumlah_jendela": 1579,
+    "jumlah_sesi": 2,
+    "support_mulus": 871,
+    "support_lubang": 0,
+    "support_bergelombang": 708,
+    "recall_lubang": null,
+    "presisi_lubang": 0.0,
+    "fp_mulus": 0.06659012629161883,
+    "fpr_lubang_nonlubang": 0.032932235592146926,
+    "macro_F1": 0.602543918560921,
+    "confusion_matrix_baris_aktual_kolom_prediksi": [
+      [
+        813,
+        1,
+        57
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        61,
+        51,
+        596
+      ]
+    ]
+  },
+  {
+    "sumber": "RoadSens",
+    "jumlah_jendela": 500,
+    "jumlah_sesi": 20,
+    "support_mulus": 247,
+    "support_lubang": 253,
+    "support_bergelombang": 0,
+    "recall_lubang": 0.8814229249011858,
+    "presisi_lubang": 0.504524886877828,
+    "fp_mulus": 0.9311740890688259,
+    "fpr_lubang_nonlubang": 0.8866396761133604,
+    "macro_F1": 0.2551209941137999,
+    "confusion_matrix_baris_aktual_kolom_prediksi": [
+      [
+        17,
+        219,
+        11
+      ],
+      [
+        11,
+        223,
+        19
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+]

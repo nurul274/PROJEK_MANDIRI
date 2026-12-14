@@ -1,0 +1,5 @@
+Django>=5.0,<6.0
+djangorestframework>=3.15
+paho-mqtt>=2.0
+psycopg[binary]>=3.1   # hanya jika memakai PostgreSQL
+-r ai_model_v7/requirements-ai.txt

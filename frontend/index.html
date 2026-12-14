@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoadMon — Dashboard GIS Jalan</title>
+<meta name="theme-color" content="#10263f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="/style.css">
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<section id="login" hidden>
+  <div class="auth-shell">
+    <aside class="auth-showcase">
+      <div class="auth-brand"><span class="brand-mark">⌖</span><span><b>RoadMon</b><small>ROAD CONDITION INTELLIGENCE</small></span></div>
+      <div class="auth-copy"><span class="eyebrow">PEMANTAUAN JALAN · BANDAR LAMPUNG</span><h2>Jalan lebih baik<br>dimulai dari<br><em>data yang tepat.</em></h2><p>Pantau kondisi ruas, temukan titik prioritas, dan ikuti tindak lanjut dalam satu peta.</p></div>
+      <div class="auth-map" aria-hidden="true"><svg viewBox="0 0 520 290" preserveAspectRatio="xMidYMid slice"><path d="M-20 210 C90 150 105 270 210 195 S345 150 540 65"/><path d="M35 -20 C85 65 120 105 215 110 S330 105 415 320"/><path d="M-10 75 C95 92 155 52 240 36 S395 45 535 10"/><path d="M-20 270 C120 230 170 250 270 190 S400 135 550 175"/><path d="M295 -20 C280 65 304 105 335 155 S378 240 385 320"/><circle cx="212" cy="195" r="8"/><circle cx="335" cy="155" r="6"/><circle cx="420" cy="111" r="5"/></svg><span class="map-tag"><i></i> Rajabasa · Polinela</span></div>
+      <div class="auth-foot"><span>GIS · SENSOR · ANALITIK</span><span>© RoadMon</span></div>
+    </aside>
+    <div class="auth-form-wrap">
+      <div class="auth-mobile-brand"><span class="brand-mark">⌖</span><b>RoadMon</b></div>
+      <form id="form-login" class="auth-form">
+        <span class="eyebrow">SELAMAT DATANG KEMBALI</span><h1>Masuk ke akun</h1><p class="auth-subtitle">Lanjutkan pemantauan kondisi jalan.</p>
+        <label>Email<input id="email" type="email" placeholder="nama@email.com" required autocomplete="username"></label>
+        <label>Kata sandi<input id="password" type="password" placeholder="Masukkan kata sandi" required autocomplete="current-password"></label>
+        <button type="submit" class="primary auth-submit">Masuk ke dashboard <span>→</span></button><small id="login-err" role="alert"></small>
+        <div class="auth-switch"><span>Belum memiliki akun?</span><button type="button" id="show-register">Buat akun</button></div>
+      </form>
+      <form id="form-register" class="auth-form" hidden>
+        <span class="eyebrow">AKSES PEMANTAUAN JALAN</span><h1>Buat akun baru</h1><p class="auth-subtitle">Daftar untuk melihat peta dan laporan kondisi jalan.</p>
+        <label>Nama lengkap<input id="reg-nama" type="text" placeholder="Nama lengkap" maxlength="150" required autocomplete="name"></label>
+        <label>Email<input id="reg-email" type="email" placeholder="nama@email.com" required autocomplete="email"></label>
+        <label>Kata sandi<input id="reg-password" type="password" placeholder="Minimal 8 karakter" minlength="8" required autocomplete="new-password"></label>
+        <label>Ulangi kata sandi<input id="reg-confirm" type="password" placeholder="Ketik ulang kata sandi" minlength="8" required autocomplete="new-password"></label>
+        <button type="submit" class="primary auth-submit">Daftar dan masuk <span>→</span></button><small id="register-err" role="alert"></small>
+        <div class="auth-switch"><span>Sudah memiliki akun?</span><button type="button" id="show-login">Kembali masuk</button></div>
+        <p class="auth-readonly">Akun baru mendapat akses pengamat untuk melihat dashboard.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<main id="app" hidden>
+  <aside class="sidebar">
+    <div class="side-brand"><span class="brand-mark">⌖</span><span><b>Pemantauan Jalan</b><small>Dashboard GIS</small></span></div>
+    <nav aria-label="Navigasi utama">
+      <button class="nav-item active" data-view="peta"><span>▧</span>Peta</button>
+      <button class="nav-item" data-view="riwayat"><span>◷</span>Riwayat</button>
+      <button class="nav-item" data-view="grafik"><span>▥</span>Grafik</button>
+      <button class="nav-item" data-view="status"><span>◎</span>Status Penanganan</button>
+      <button class="nav-item" data-view="pengaturan"><span>☷</span>Pengaturan</button>
+    </nav>
+    <div class="side-bottom"><span class="live-dot"></span><span id="side-connection">Menghubungkan</span><button id="logout" title="Keluar">Keluar</button></div>
+  </aside>
+
+  <section class="workspace">
+    <header class="topbar"><div><small>Dashboard GIS</small><span id="net" hidden>Offline</span></div><div class="top-actions"><span id="user"></span><button id="install" hidden>Pasang aplikasi</button></div></header>
+    <div class="content">
+      <section id="view-peta" class="view">
+        <div class="page-heading"><div><h1>Kondisi Jalan</h1><p>Bandar Lampung dan sekitarnya · hasil deteksi dari sesi pengukuran</p></div><button id="export" class="primary">⇩ &nbsp;Ekspor CSV</button></div>
+        <div class="filters card">
+          <label>Rentang tanggal<div class="date-range"><input id="f-dari" type="date"><span>—</span><input id="f-sampai" type="date"></div></label>
+          <label>Wilayah<select id="f-wilayah"><option value="">Semua wilayah</option><option value="rajabasa">Rajabasa · Polinela</option></select></label>
+          <label>Tingkat keparahan<select id="f-keparahan"><option value="">Semua tingkat</option><option value="ringan">Ringan</option><option value="sedang">Sedang</option><option value="parah">Berat (&gt; 2 g)</option></select></label>
+          <label>Status penanganan<select id="f-status"><option value="">Semua status</option><option value="belum">Belum ditangani</option><option value="proses">Dijadwalkan / proses</option><option value="selesai">Selesai</option></select></label>
+        </div>
+        <div class="cards">
+          <article class="metric"><span><i class="dot blue"></i>Total deteksi</span><b id="c-deteksi">0</b><small>pada filter terpilih</small></article>
+          <article class="metric"><span><i class="dot red"></i>Lubang parah</span><b id="c-parah" class="red-text">0</b><small>puncak ≥ 2 g, prioritas perbaikan</small></article>
+          <article class="metric"><span><i class="dot orange"></i>Jalan bergelombang</span><b id="c-gelombang" class="orange-text">0</b><small>titik terdeteksi</small></article>
+          <article class="metric"><span><i class="dot green"></i>Pembaruan terakhir</span><b id="c-update" class="green-text">—</b><small>sesi terbaru telah dianalisis</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel map-panel">
+            <div class="panel-title"><div><h2>Peta sebaran kondisi jalan</h2><small id="map-caption">Rajabasa · Politeknik Negeri Lampung</small></div><div class="map-toggles"><button id="toggle-ruas" class="toggle active">Ruas jalan</button><button id="toggle-titik" class="toggle active">Titik deteksi</button></div></div>
+            <div id="map"></div>
+            <div class="legend"><b>Tingkat keparahan</b><span><i class="line green-line"></i>Mulus</span><span><i class="line yellow-line"></i>Ringan (&lt; 1 g)</span><span><i class="line orange-line"></i>Sedang (1–2 g)</span><span><i class="line red-line"></i>Berat (&gt; 2 g)</span><span><i class="line gray-line"></i>Belum ada data</span></div>
+            <p class="map-note">Warna hanya ditampilkan pada ruas yang sudah dilalui dan memiliki data sensor. Titik di peta adalah kandidat deteksi untuk diverifikasi.</p>
+          </section>
+          <aside class="right-column">
+            <section class="panel signal-panel"><div class="panel-title"><h2>Sinyal a_z (g) — sesi terbaru</h2><small id="signal-time">Belum ada data</small></div><canvas id="signal-chart" aria-label="Grafik akselerasi z"></canvas></section>
+            <section class="panel distribution-panel"><div class="panel-title"><h2>Distribusi kondisi jalan</h2></div><div id="distribution"></div></section>
+            <section class="panel severe-panel"><div class="panel-title"><h2>Titik terparah</h2></div><ol id="severe-list"></ol></section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="view-riwayat" class="view" hidden>
+        <div class="page-heading"><div><h1>Riwayat deteksi</h1><p>Rekaman hasil analisis AI sesuai filter terpilih</p></div><button class="primary export-view">⇩ &nbsp;Ekspor CSV</button></div>
+        <section class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Waktu</th><th>Jenis kondisi</th><th>Keparahan</th><th>Keyakinan</th><th>Lokasi</th><th>Status</th><th>Model</th></tr></thead><tbody id="history-rows"></tbody></table></div></section>
+      </section>
+
+      <section id="view-grafik" class="view" hidden>
+        <div class="page-heading"><div><h1>Grafik kondisi jalan</h1><p>Distribusi deteksi pada rentang waktu dan wilayah terpilih</p></div></div>
+        <div class="chart-grid"><section class="panel"><div class="panel-title"><h2>Jumlah deteksi per jenis</h2></div><canvas id="type-chart"></canvas></section><section class="panel"><div class="panel-title"><h2>Aktivitas harian</h2></div><canvas id="daily-chart"></canvas></section></div>
+      </section>
+
+      <section id="view-status" class="view" hidden>
+        <div class="page-heading"><div><h1>Status penanganan</h1><p>Perbarui progres tindak lanjut untuk titik kerusakan terdeteksi</p></div></div>
+        <section class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Lokasi</th><th>Jenis</th><th>Keparahan</th><th>Deteksi berulang</th><th>Status</th><th>Pembaruan</th></tr></thead><tbody id="status-rows"></tbody></table></div></section>
+      </section>
+
+      <section id="view-pengaturan" class="view" hidden>
+        <div class="page-heading"><div><h1>Pengaturan</h1><p>Informasi model, peta, dan sumber data</p></div></div>
+        <section class="panel settings-panel"><h2>Konfigurasi pemantauan</h2><dl><dt>Model klasifikasi</dt><dd>XGBoost v7 · 34 fitur sensor</dd><dt>Ukuran jendela analisis</dt><dd>2 detik · frekuensi 100 Hz</dd><dt>Ambang kandidat lubang</dt><dd>Probabilitas 0,33</dd><dt>Ambang keparahan awal</dt><dd>Ringan &lt; 1 g · sedang 1–2 g · berat &gt; 2 g</dd><dt>Fokus peta</dt><dd>Rajabasa · Politeknik Negeri Lampung, Bandar Lampung</dd><dt>Sumber peta</dt><dd>OpenStreetMap</dd></dl><p class="notice">Ambang keparahan berbasis benturan sensor dan perlu dikalibrasi terhadap kondisi alat, kendaraan, dan jalan setempat. Hasil AI ditampilkan sebagai kandidat untuk verifikasi lapangan.</p></section>
+      </section>
+      <footer>RoadMon · Bandar Lampung <span id="footer-updated"></span></footer>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" crossorigin=""></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin=""></script>
+<script src="/app.js"></script>
+</body>
+</html>

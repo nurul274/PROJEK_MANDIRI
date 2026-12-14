@@ -1,0 +1,90 @@
+{
+  "versi": "v7",
+  "deployment_layak": false,
+  "model_final": "XGBoost",
+  "jumlah_sesi": 110,
+  "sumber_data": [
+    "PVS Kaggle",
+    "RoadSens-4M Figshare v3"
+  ],
+  "ambang_lubang": 0.33,
+  "n_fitur": 34,
+  "fitur": [
+    "gy_rms",
+    "az_rms",
+    "ax_mad",
+    "ax_rms",
+    "gz_mad",
+    "ay_mad",
+    "gy_std",
+    "gy_mad",
+    "az_mad",
+    "gx_mad",
+    "gy_ac2",
+    "gz_ac2",
+    "az_std",
+    "ay_ac2",
+    "az_ac2",
+    "gx_ac2",
+    "ax_ac2",
+    "gx_rms",
+    "ay_rms",
+    "gz_rms",
+    "ax_ptp",
+    "gy_ac5",
+    "az_ac5",
+    "gy_ptp",
+    "ax_ac5",
+    "gz_ac5",
+    "ax_std",
+    "gx_ptp",
+    "az_ptp",
+    "gx_std",
+    "ay_std",
+    "gz_std",
+    "xz_ratio",
+    "peak_to_rms_az"
+  ],
+  "validasi": [
+    {
+      "model": "RandomForest",
+      "ambang": 0.34,
+      "aturan": "recall >= 80%; FPR lubang=20.04%, FP mulus=36.17%",
+      "memenuhi_target": false,
+      "recall_lubang": 0.8,
+      "presisi_lubang": 0.3451,
+      "fp_mulus": 0.3617,
+      "fp_lubang_nonlubang": 0.2004,
+      "macro_F1": 0.6729
+    },
+    {
+      "model": "XGBoost",
+      "ambang": 0.33,
+      "aturan": "recall >= 80%; FPR lubang=19.75%, FP mulus=36.09%",
+      "memenuhi_target": false,
+      "recall_lubang": 0.8,
+      "presisi_lubang": 0.3484,
+      "fp_mulus": 0.3609,
+      "fp_lubang_nonlubang": 0.1975,
+      "macro_F1": 0.6814
+    }
+  ],
+  "uji": {
+    "RandomForest": {
+      "ambang": 0.34,
+      "recall_lubang": 0.8933,
+      "presisi_lubang": 0.4405,
+      "fp_mulus": 0.2558,
+      "fp_lubang_nonlubang": 0.1572,
+      "macro_F1": 0.7507
+    },
+    "XGBoost": {
+      "ambang": 0.33,
+      "recall_lubang": 0.8814,
+      "presisi_lubang": 0.4514,
+      "fp_mulus": 0.2576,
+      "fp_lubang_nonlubang": 0.1484,
+      "macro_F1": 0.7586
+    }
+  }
+}
